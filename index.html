@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100910">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Brothers Hardcore">
+<title>Brothers in Hardcore</title>
+<style>
+:root{--fire:#ff542d;--gold:#ff9b48;--bg:#0b080d;--panel:#1a101b;--muted:#bcaebc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;position:relative;isolation:isolate;overflow-x:hidden;
+background:
+radial-gradient(ellipse at 50% 8%,#ff4b1b55 0,transparent 25%),
+radial-gradient(ellipse at 12% 35%,#9d174d55 0,transparent 32%),
+radial-gradient(ellipse at 88% 32%,#4525a755 0,transparent 34%),
+linear-gradient(180deg,#09060d 0%,#160b1c 48%,#07060a 100%);
+color:#fff;font-family:system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+body:before{content:"";position:fixed;z-index:-1;inset:-10%;pointer-events:none;opacity:.8;
+background:
+linear-gradient(112deg,transparent 37%,#ff4a1d22 38%,transparent 40%),
+linear-gradient(68deg,transparent 58%,#b52cff22 59%,transparent 61%),
+linear-gradient(102deg,transparent 20%,#ffb34718 21%,transparent 23%),
+radial-gradient(ellipse at 50% 35%,#ff6a2522,transparent 42%);
+animation:lasers 8s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;z-index:-1;left:-5%;right:-5%;bottom:-2px;height:24vh;pointer-events:none;
+background:
+radial-gradient(ellipse at 8% 100%,#050408 0 14%,transparent 14.5%),
+radial-gradient(ellipse at 22% 100%,#050408 0 18%,transparent 18.5%),
+radial-gradient(ellipse at 38% 100%,#050408 0 13%,transparent 13.5%),
+radial-gradient(ellipse at 57% 100%,#050408 0 19%,transparent 19.5%),
+radial-gradient(ellipse at 76% 100%,#050408 0 15%,transparent 15.5%),
+radial-gradient(ellipse at 94% 100%,#050408 0 18%,transparent 18.5%),
+linear-gradient(transparent 25%,#050408 75%)}
+@keyframes lasers{from{transform:translateX(-2%) rotate(-2deg);filter:hue-rotate(0)}to{transform:translateX(2%) rotate(2deg);filter:hue-rotate(28deg)}}
+main{max-width:680px;margin:auto;padding:28px 0 42px}.hero{text-align:center;padding:24px 12px 20px}.tag{font-size:.72rem;letter-spacing:.28em;color:var(--gold);font-weight:900}.brand{font-size:clamp(2.6rem,12vw,5.3rem);line-height:.88;letter-spacing:-.07em;font-weight:1000;margin:18px 0}.brand span{color:var(--fire);text-shadow:0 0 18px #ff542d99,0 0 42px #ff542d55}.subtitle{color:#e6d6df;letter-spacing:.12em;font-size:.82rem;font-weight:800}
+.panel{background:linear-gradient(145deg,#21101ddd,#100b16ee);backdrop-filter:blur(8px);border:1px solid #ff693b88;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 14px 45px #0008,0 0 26px #ff3e1b18,inset 0 0 24px #ff542d0b}.section-title{font-size:.78rem;letter-spacing:.18em;color:var(--gold);font-weight:900;margin-bottom:16px}.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.unit{background:#0d0910;border:1px solid #ffffff16;border-radius:14px;padding:16px 4px;text-align:center}.num{font-variant-numeric:tabular-nums;font-size:clamp(1.7rem,8vw,3rem);font-weight:950;line-height:1}.unit small{display:block;color:#ff9875;font-size:.62rem;letter-spacing:.12em;font-weight:900;margin-top:8px}.date{text-align:center;color:var(--muted);font-size:.82rem;margin-top:15px}.slogan{text-align:center;font-weight:950;letter-spacing:.12em;margin:22px 0 4px}.slogan b{color:var(--fire)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:14px;padding:15px 12px;font-weight:900;font-size:.9rem;color:white;background:linear-gradient(135deg,#ff6335,#b72a21);box-shadow:0 7px 22px #ff4b2833}.btn.secondary{background:#30202e;border:1px solid #ffffff22;box-shadow:none}.btn:active{transform:scale(.98)}
+.audio-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.warning-btn{grid-column:1/-1;background:linear-gradient(180deg,#ffb12e,#d51d1d);color:#160608;border:2px solid #ffd06a;letter-spacing:.08em;text-shadow:0 1px #ffffff55;box-shadow:0 0 18px #ff3c1b66, inset 0 0 12px #fff3}
+.warning-btn.armed{animation:warningFlash .32s infinite alternate}
+.pulse{animation:pulse .22s infinite alternate}
+@keyframes pulse{from{filter:brightness(1)}to{filter:brightness(1.7);box-shadow:0 0 35px #ff542d99}}
+@keyframes warningFlash{from{filter:brightness(1);box-shadow:0 0 12px #ff261b88}to{filter:brightness(1.8);box-shadow:0 0 32px #ff261bcc}}
+.counter{text-align:center}.counter strong{font-size:2.4rem;display:block;font-variant-numeric:tabular-nums}.counter p{color:var(--muted);margin:4px 0 14px;font-size:.82rem}
+.checks{display:grid;gap:12px}.check{display:flex;align-items:center;gap:11px;color:#f2eaf0}.check input{accent-color:var(--fire);width:19px;height:19px}.progress{height:8px;border-radius:20px;background:#392b38;overflow:hidden;margin-top:15px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--fire),var(--gold));transition:width .2s}
+.footer{text-align:center;color:#8f808d;font-size:.72rem;line-height:1.6;margin:22px 10px}.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:#fff;color:#170d16;padding:12px 18px;border-radius:30px;font-weight:800;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:390px){.panel{padding:16px}.unit{padding:14px 2px}.actions{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header class="hero"><div class="tag">TWO BROTHERS · ONE MISSION</div><div class="brand">BROTHERS<br><span>IN HARDCORE</span></div><div class="subtitle">INTENTS FESTIVAL · 2027</div></header>
+<section class="panel"><div class="section-title">⏳ COUNTDOWN TO THE MAYHEM</div><div class="countdown">
+<div class="unit"><div class="num" id="days">---</div><small>TAGE</small></div><div class="unit"><div class="num" id="hours">--</div><small>STUNDEN</small></div><div class="unit"><div class="num" id="minutes">--</div><small>MINUTEN</small></div><div class="unit"><div class="num" id="seconds">--</div><small>SEKUNDEN</small></div>
+</div><div class="date" id="status">Freitag · 4. Juni 2027 · Festival-Countdown</div><div class="slogan">NO SLEEP. <b>JUST HARDCORE.</b></div></section>
+<section class="panel"><div class="section-title">🔥 FESTIVAL HYPE</div><div class="actions"><button class="btn" id="ready">💀 RELEASE THE BEAST</button><button class="btn secondary" id="share">COUNTDOWN TEILEN ↗</button><div class="audio-controls"><button class="btn secondary" id="drop">💀 DROP THE BASS</button><button class="btn secondary" id="mute">🔊 SOUND AN</button><button class="btn warning-btn" id="warning">🚨 WARNING – BASS INCOMING 🚨</button></div></div><div class="date" id="hype">Noch ist Ruhe vor dem Sturm …</div></section>
+<section class="panel"><div class="section-title">💀 MISSION CHECKLIST</div><div class="checks" id="checks">
+<label class="check"><input type="checkbox"> Tickets klarmachen</label>
+<label class="check"><input type="checkbox"> Anreise planen</label>
+<label class="check"><input type="checkbox"> Unterkunft organisieren</label>
+<label class="check"><input type="checkbox"> Festival-Essentials packen</label>
+<label class="check"><input type="checkbox"> Playlist auf Anschlag</label>
+</div><div class="progress"><div class="bar" id="bar"></div></div><div class="date" id="progressText">0 von 5 Missionen erledigt</div></section>
+<div class="footer">TWO BROTHERS. ONE MISSION. ZERO SLEEP.<br>Gebaut für euch – zählt bis 04.06.2027, 00:00 Uhr deutscher Zeit.</div>
+</main><div class="toast" id="toast">LET'S GOOOO! 🔥</div>
+<script>
+const target=Date.parse('2027-06-03T22:00:00Z');
+const $=id=>document.getElementById(id);
+function tick(){let t=Math.max(0,target-Date.now()),d=Math.floor(t/864e5);t-=d*864e5;let h=Math.floor(t/36e5);t-=h*36e5;let m=Math.floor(t/6e4);t-=m*6e4;let s=Math.floor(t/1e3);$('days').textContent=String(d).padStart(3,'0');$('hours').textContent=String(h).padStart(2,'0');$('minutes').textContent=String(m).padStart(2,'0');$('seconds').textContent=String(s).padStart(2,'0');if(Date.now()>=target)$('status').textContent="ES IST FESTIVALTAG – LET'S GO!";}
+tick();setInterval(tick,1000);
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+
+let soundEnabled=true, audioCtx=null, master=null, playing=false;
+function audioReady(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){toast('Audio wird auf diesem Gerät nicht unterstützt');return false;}
+  if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.72;master.connect(audioCtx.destination);}
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  return true;
+}
+function kick(at, strength=1){
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type='sine';o.frequency.setValueAtTime(145*strength,at);o.frequency.exponentialRampToValueAtTime(42,at+.16);
+  g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.9,at+.006);g.gain.exponentialRampToValueAtTime(.0001,at+.23);
+  o.connect(g);g.connect(master);o.start(at);o.stop(at+.24);
+}
+function noiseBurst(at,duration=.12,level=.22,filterType='highpass',freq=1800){
+  const n=Math.floor(audioCtx.sampleRate*duration),buf=audioCtx.createBuffer(1,n,audioCtx.sampleRate),data=buf.getChannelData(0);
+  for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*(1-i/n);
+  const src=audioCtx.createBufferSource(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();
+  src.buffer=buf;f.type=filterType;f.frequency.value=freq;g.gain.setValueAtTime(level,at);g.gain.exponentialRampToValueAtTime(.0001,at+duration);
+  src.connect(f);f.connect(g);g.connect(master);src.start(at);src.stop(at+duration);
+}
+function screech(at,duration=.65){
+  const o=audioCtx.createOscillator(),lfo=audioCtx.createOscillator(),lg=audioCtx.createGain(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();
+  o.type='sawtooth';o.frequency.setValueAtTime(260,at);o.frequency.exponentialRampToValueAtTime(1450,at+.22);o.frequency.exponentialRampToValueAtTime(390,at+duration);
+  lfo.frequency.value=18;lg.gain.value=110;lfo.connect(lg);lg.connect(o.frequency);
+  f.type='lowpass';f.frequency.setValueAtTime(2200,at);f.frequency.linearRampToValueAtTime(700,at+duration);
+  g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(.2,at+.06);g.gain.exponentialRampToValueAtTime(.0001,at+duration);
+  o.connect(f);f.connect(g);g.connect(master);o.start(at);lfo.start(at);o.stop(at+duration);lfo.stop(at+duration);
+}
+function miniIntro(){
+  if(!soundEnabled||playing||!audioReady())return;
+  playing=true;document.querySelector('main').classList.add('pulse');
+  const t=audioCtx.currentTime+.08;
+  // Original synthesized mini-intro: riser, snare build, screech, then kick drop.
+  noiseBurst(t,.9,.13,'highpass',900);
+  screech(t+.65,.85);
+  for(let i=0;i<8;i++){const at=t+1.25+i*.18;kick(at,.8);noiseBurst(at,.07,.10,'highpass',2400);}
+  noiseBurst(t+2.85,.75,.22,'lowpass',800);
+  for(let i=0;i<16;i++){const at=t+3.65+i*.145;kick(at,i%4===0?1.25:1);if(i%2===0)noiseBurst(at,.055,.08,'highpass',3500);}
+  screech(t+6.05,.7);
+  for(let i=0;i<8;i++)kick(t+6.8+i*.145,1.15);
+  setTimeout(()=>{playing=false;document.querySelector('main').classList.remove('pulse');},8200);
+}
+$('ready').onclick=()=>{toast('RELEASE THE BEAST!!! 💀🔥');$('hype').textContent='BROTHERS IN HARDCORE – MISSION ACCEPTED!';miniIntro();};
+$('drop').onclick=()=>{toast('UPTEMPO DROP INCOMING! 💀');miniIntro();};
+$('warning').onclick=()=>{
+  if(!soundEnabled){toast('Erst SOUND AN aktivieren 🔊');return;}
+  if(!audioReady())return;
+  const btn=$('warning');btn.classList.add('armed');
+  toast('WARNING! BASS INCOMING!!! 🚨💀');
+  $('hype').textContent='🚨 WARNING – BASS INCOMING. TAKE COVER.';
+  // Short original warning siren, impact hits, then the existing mini-intro drop.
+  const t=audioCtx.currentTime+.05;
+  for(let i=0;i<4;i++){
+    const at=t+i*.34;
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type='square';o.frequency.setValueAtTime(620,at);o.frequency.linearRampToValueAtTime(980,at+.15);
+    o.frequency.linearRampToValueAtTime(620,at+.30);
+    g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(.13,at+.025);g.gain.setValueAtTime(.13,at+.25);g.gain.exponentialRampToValueAtTime(.0001,at+.31);
+    o.connect(g);g.connect(master);o.start(at);o.stop(at+.32);
+  }
+  kick(t+1.38,1.7);noiseBurst(t+1.38,.35,.55,'lowpass',500);
+  setTimeout(()=>{btn.classList.remove('armed');miniIntro();},1500);
+};
+$('mute').onclick=()=>{soundEnabled=!soundEnabled;$('mute').textContent=soundEnabled?'🔊 SOUND AN':'🔇 SOUND AUS';if(master)master.gain.value=soundEnabled?.72:0;};
+
+$('share').onclick=async()=>{const text='BROTHERS IN HARDCORE 🤘 INTENTS FESTIVAL · 04.06.2027 · TWO BROTHERS. ONE MISSION. ZERO SLEEP.';if(navigator.share){try{await navigator.share({title:'Brothers in Hardcore',text});}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(text);toast('Einladungstext kopiert!');}else toast(text);};
+function progress(){let boxes=[...document.querySelectorAll('#checks input')],n=boxes.filter(x=>x.checked).length;$('bar').style.width=(n/boxes.length*100)+'%';$('progressText').textContent=n+' von '+boxes.length+' Missionen erledigt';}
+document.querySelectorAll('#checks input').forEach(x=>x.addEventListener('change',progress));
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+</script></body></html>
